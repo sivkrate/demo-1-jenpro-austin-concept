@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JenPro Roofing &amp; General Contracting | Austin Roof Replacement &amp; Storm Inspections</title>
+  <meta
+    name="description"
+    content="Owner-led Central Texas roofing with 50+ years of hands-on experience. Free on-roof photo inspections, honest written quotes, and insurance claim documentation in Austin, Kyle, Buda, Round Rock &amp; surrounding areas."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0F172A',
+            surface: '#F8FAFC',
+            brand: {
+              DEFAULT: '#EA580C',
+              hover: '#C2410C',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle radial highlight & architectural grid for deep navy hero */
+    .hero-bg {
+      background-color: #0F172A;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 75% 18%, rgba(51, 65, 85, 0.55) 0%, rgba(15, 23, 42, 0) 65%),
+        radial-gradient(ellipse 55% 45% at 15% 88%, rgba(30, 41, 59, 0.65) 0%, rgba(15, 23, 42, 0) 70%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: auto, auto, 48px 48px, 48px 48px;
+    }
+
+    /* Smooth accordion reveal using CSS grid rows */
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 260ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .faq-item[data-open="true"] .faq-panel {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-chevron {
+      transition: transform 240ms ease;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Prevent horizontal overflow on tiny viewports */
+    body {
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .faq-panel,
+      .faq-chevron {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-700 font-sans antialiased selection:bg-slate-900 selection:text-white">
+  <!-- Skip link for keyboard accessibility -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-none focus:ring-2 focus:ring-white"
+  >
+    Skip to main content
+  </a>
+
+  <!-- 1. TOP CONCEPT DISCLAIMER BAR -->
+  <div class="bg-[#1E293B] text-amber-200 border-b border-amber-500/30">
+    <div class="mx-auto max-w-6xl px-4 py-2 text-center text-[11px] sm:text-xs font-medium leading-snug tracking-wide">
+      <span class="inline-block mr-1.5 h-1.5 w-1.5 rounded-full bg-amber-400 align-middle" aria-hidden="true"></span>
+      CONCEPT REDESIGN DEMO — Unaffiliated portfolio sample built for JenPro Roofing &amp; General Contracting (Austin, TX).
+    </div>
+  </div>
+
+  <!-- 2. STICKY MINIMAL HEADER -->
+  <header
+    id="site-header"
+    class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 transition-shadow duration-200"
+  >
+    <div class="mx-auto max-w-6xl px-3.5 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#" class="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy rounded-md">
+        <span class="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg bg-navy text-white shadow-sm" aria-hidden="true">
+          <svg class="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5.5 9.5V20h13V9.5" />
+            <path d="M9.5 20v-5.5h5V20" />
+          </svg>
+        </span>
+        <span class="flex flex-col min-w-0 leading-none">
+          <span class="font-display text-[15px] sm:text-lg font-extrabold tracking-tight text-navy whitespace-nowrap">
+            JenPro Roofing
+          </span>
+          <span class="mt-0.5 text-[10px] sm:text-xs font-medium text-slate-500 whitespace-nowrap">
+            Central Texas · Est. 2003
+          </span>
+        </span>
+      </a>
+
+      <!-- Right Side: Phone + Primary CTA (NO nav dropdowns/links) -->
+      <div class="flex flex-col-reverse items-end gap-1 sm:flex-row sm:items-center sm:gap-4 shrink-0">
+        <a
+          href="tel:+15125730055"
+          class="inline-flex items-center gap-1.5 text-[12px] sm:text-sm font-semibold text-navy hover:text-slate-600 transition-colors whitespace-nowrap leading-none py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy rounded"
+          aria-label="Call JenPro Roofing at (512) 573-0055"
+        >
+          <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>(512) 573-0055</span>
+        </a>
+        <a
+          href="#book"
+          data-scroll-to="book"
+          class="inline-flex items-center justify-center rounded-lg bg-brand hover:bg-brand-hover active:bg-brand-hover text-white font-display text-[12px] sm:text-sm font-bold px-3 sm:px-4 py-2 sm:py-2.5 shadow-sm transition-colors whitespace-nowrap leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+        >
+          Book Free Inspection
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 3. HERO SECTION -->
+    <section class="hero-bg relative text-white overflow-hidden">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-11 pb-12 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Primary Hero Copy -->
+          <div class="lg:col-span-7 xl:col-span-8 min-w-0">
+            <!-- Eyebrow Badge -->
+            <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.07em] leading-snug text-slate-100">
+              <span class="h-2 w-2 rounded-full bg-brand shrink-0" aria-hidden="true"></span>
+              <span>Austin &amp; Central Texas · Owner-Led Since 2003</span>
+            </p>
+
+            <!-- H1 -->
+            <h1 class="mt-5 sm:mt-6 font-display text-[2rem] leading-[1.12] sm:text-[2.75rem] lg:text-[3.35rem] font-extrabold tracking-[-0.025em] text-white">
+              Austin Roof Replacement &amp; Storm Inspections — Done Right in 1–2 Days
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="mt-4 sm:mt-5 max-w-2xl text-[15px] sm:text-lg leading-relaxed text-slate-300">
+              Owner-led Central Texas roofing with 50+ years of hands-on experience. Get a free on-roof photo inspection, an honest written quote, and clear insurance claim documentation — with zero sales pressure.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+              <a
+                href="#book"
+                data-scroll-to="book"
+                class="inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-brand hover:bg-brand-hover px-6 sm:px-7 py-3.5 font-display text-[15px] sm:text-base font-bold text-white shadow-lg shadow-black/20 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              >
+                <span>Book Free Roof Inspection</span>
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a
+                href="tel:+15125730055"
+                class="inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/5 hover:bg-white/10 px-6 sm:px-7 py-3.5 font-display text-[15px] sm:text-base font-bold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              >
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>Call (512) 573-0055</span>
+              </a>
+            </div>
+
+            <!-- Trust Strip (4 clean badges) -->
+            <ul
+              class="mt-8 sm:mt-10 pt-6 sm:pt-7 border-t border-white/15 grid grid-cols-1 sm:flex sm:flex-wrap items-start sm:items-center gap-x-5 lg:gap-x-6 gap-y-3 text-[13px] sm:text-sm font-medium text-slate-100"
+              aria-label="Credentials and highlights"
+            >
+              <li class="inline-flex items-center gap-2">
+                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-brand/20 text-brand shrink-0" aria-hidden="true">
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                </span>
+                <span>4.9★ (71 Google Reviews)</span>
+              </li>
+              <li class="hidden sm:inline text-white/25" aria-hidden="true">|</li>
+              <li class="inline-flex items-center gap-2">
+                <svg class="h-4 w-4 text-brand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span>BBB A+ Accredited</span>
+              </li>
+              <li class="hidden sm:inline text-white/25" aria-hidden="true">|</li>
+              <li class="inline-flex items-center gap-2">
+                <svg class="h-4 w-4 text-brand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+                <span>GAF-Certified</span>
+              </li>
+              <li class="hidden sm:inline text-white/25" aria-hidden="true">|</li>
+              <li class="inline-flex items-center gap-2">
+                <svg class="h-4 w-4 text-brand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Serving Austin Since 2003</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Desktop Inspection Summary Card (strictly grounded in prompt facts) -->
+          <aside class="hidden lg:block lg:col-span-5 xl:col-span-4">
+            <div class="rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-sm p-7 shadow-2xl shadow-black/25">
+              <div class="flex items-center gap-3 pb-5 border-b border-white/10">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                    <circle cx="12" cy="13" r="3" />
+                  </svg>
+                </span>
+                <div>
+                  <h2 class="font-display text-base font-bold text-white leading-tight">Free On-Roof Photo Inspection</h2>
+                  <p class="text-xs text-slate-300 mt-0.5">Mon–Sat, 7 AM–7 PM · Zero obligation</p>
+                </div>
+              </div>
+
+              <ul class="mt-5 space-y-3.5 text-sm text-slate-200">
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span>Full roof check covering shingles, vents, flashing &amp; leak points</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span>Real photos sent before, during, and after your project</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span>Plain-English written estimate — honest repair vs. replace options</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span>Clear photo documentation for hail &amp; wind insurance claims</span>
+                </li>
+              </ul>
+
+              <div class="mt-6 pt-5 border-t border-white/10 text-xs text-slate-300 leading-relaxed">
+                <p class="font-semibold text-white">Co-Owners On Every Project</p>
+                <p class="mt-1">Jennifer Canchola &amp; Roland Lopez · Austin, Kyle, Buda, Round Rock, Georgetown &amp; Lakeway</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHY AUSTIN HOMEOWNERS CHOOSE OWNER-LED ROOFING -->
+    <section class="bg-surface py-14 sm:py-20 lg:py-24 border-b border-slate-200/70">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight text-navy leading-tight">
+            Why Austin Homeowners Choose Owner-Led Roofing
+          </h2>
+          <p class="mt-3 text-[15px] sm:text-base text-slate-600 leading-relaxed">
+            Work directly with the co-owners who put their name on every roof — not rotating storm-chasing sales reps.
+          </p>
+        </div>
+
+        <div class="mt-8 sm:mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- Card 1 -->
+          <article class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm flex flex-col">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-navy shrink-0" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-display text-[17px] font-bold text-navy leading-snug">
+              Owner-Led — Not Pushy Sales Reps
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+              Co-owners Jennifer Canchola &amp; Roland Lopez oversee your project directly, bringing 50+ years of hands-on roofing experience.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm flex flex-col">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-navy shrink-0" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-display text-[17px] font-bold text-navy leading-snug">
+              Photo-Documented Roof Reports
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+              We send real photos before, during, and after your project so you see every shingle, vent, and flashing yourself.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm flex flex-col">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-navy shrink-0" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6" />
+                <path d="m9 15 2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-display text-[17px] font-bold text-navy leading-snug">
+              Straightforward Insurance Claim Help
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+              After Texas hail or wind damage, we document affected areas with clear photos and walk you through what to submit.
+            </p>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm flex flex-col">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-navy shrink-0" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                <path d="M5 3v4" />
+                <path d="M19 17v4" />
+                <path d="M3 5h4" />
+                <path d="M17 19h4" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-display text-[17px] font-bold text-navy leading-snug">
+              1–2 Day Install &amp; Magnet Nail Sweep
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+              Most residential roofs finish in 1–2 days, wrapped up with a full magnetic nail sweep to protect your yard and driveway.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS -->
+    <section class="bg-white py-14 sm:py-20 lg:py-24 border-b border-slate-200/70">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight text-navy leading-tight">
+            How It Works
+          </h2>
+          <p class="mt-3 text-[15px] sm:text-base text-slate-600 leading-relaxed">
+            A clear, no-surprise process from your first roof inspection to the final magnetic nail sweep.
+          </p>
+        </div>
+
+        <ol class="mt-9 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Step 01 -->
+          <li class="relative rounded-2xl border border-slate-200/90 bg-surface/60 p-6 sm:p-7 flex flex-col">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex h-10 px-3.5 items-center justify-center rounded-lg bg-navy font-display text-sm font-extrabold tracking-wider text-white">
+                01
+              </span>
+              <svg class="h-5 w-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                <line x1="16" x2="16" y1="2" y2="6" />
+                <line x1="8" x2="8" y1="2" y2="6" />
+                <line x1="3" x2="21" y1="10" y2="10" />
+              </svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-navy leading-snug">
+              Book Your Free On-Roof Inspection
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+              Pick a slot below or call <a href="tel:+15125730055" class="font-semibold text-navy underline decoration-slate-300 underline-offset-2 hover:decoration-navy whitespace-nowrap">(512) 573-0055</a>. We climb the roof, inspect every leak point, and take clear photos.
+            </p>
+          </li>
+
+          <!-- Step 02 -->
+          <li class="relative rounded-2xl border border-slate-200/90 bg-surface/60 p-6 sm:p-7 flex flex-col">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex h-10 px-3.5 items-center justify-center rounded-lg bg-navy font-display text-sm font-extrabold tracking-wider text-white">
+                02
+              </span>
+              <svg class="h-5 w-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6" />
+                <line x1="16" x2="8" y1="13" y2="13" />
+                <line x1="16" x2="8" y1="17" y2="17" />
+              </svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-navy leading-snug">
+              Get an Honest Repair vs. Replace Quote
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+              Receive a plain-English written estimate with clear material options (including GAF systems) and insurance guidance if storm-damaged.
+            </p>
+          </li>
+
+          <!-- Step 03 -->
+          <li class="relative rounded-2xl border border-slate-200/90 bg-surface/60 p-6 sm:p-7 flex flex-col">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex h-10 px-3.5 items-center justify-center rounded-lg bg-navy font-display text-sm font-extrabold tracking-wider text-white">
+                03
+              </span>
+              <svg class="h-5 w-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-navy leading-snug">
+              Clean 1–2 Day Install &amp; Written Warranty
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+              Fast tear-off, decking checks, installation, magnetic nail cleanup, and a final walkthrough backed by written warranties.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. VERIFIED HOMEOWNER PROOF -->
+    <section class="bg-surface py-14 sm:py-20 lg:py-24 border-b border-slate-200/70">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight text-navy leading-tight">
+              Rated 4.9 / 5.0 by Central Texas Homeowners
+            </h2>
+            <p class="mt-3 text-[15px] sm:text-base text-slate-600 leading-relaxed">
+              Based on 71 verified Google reviews across Austin, Kyle, Buda, Round Rock &amp; surrounding communities.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2.5 self-start sm:self-auto rounded-xl bg-white border border-slate-200 px-4 py-2.5 shadow-sm shrink-0">
+            <div class="flex items-center gap-0.5 text-amber-400" aria-label="4.9 out of 5 stars">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+            </div>
+            <span class="font-display text-sm font-bold text-navy">4.9 · 71 Reviews</span>
+          </div>
+        </div>
+
+        <div class="mt-8 sm:mt-11 grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+          <!-- Review 1 -->
+          <figure class="rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                </div>
+                <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-navy">
+                  Insurance Claim &amp; 2-Day Install
+                </span>
+              </div>
+
+              <blockquote class="mt-4 text-sm sm:text-[15px] leading-relaxed text-slate-700">
+                &ldquo;Jen Pro Roofing was great. They helped us know what to tell insurance and provided pictures and info to submit... On top of great customer service the roof looks amazing. They got it done quickly, less than 2 days. They sent me pictures during the whole process... Roland has been doing roofs for 50 years and it shows... They give 15 year workmanship warranties.&rdquo;
+              </blockquote>
+            </div>
+
+            <figcaption class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="font-display text-sm font-bold text-navy">Heidi Dailey</span>
+              <span class="text-xs font-medium text-slate-500">Google Review</span>
+            </figcaption>
+          </figure>
+
+          <!-- Review 2 -->
+          <figure class="rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                </div>
+                <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-navy">
+                  Same-Day Leak &amp; Replacement
+                </span>
+              </div>
+
+              <blockquote class="mt-4 text-sm sm:text-[15px] leading-relaxed text-slate-700">
+                &ldquo;We found a leak in interior ceiling after a heavy rain. We called several roofing contractors but only Jenpro could come on the same day to check it... Roland also did a good job following through the claim process with our insurance company... they installed the new roof within one day and a half! The price was the most reasonable I&#39;ve ever seen.&rdquo;
+              </blockquote>
+            </div>
+
+            <figcaption class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="font-display text-sm font-bold text-navy">John Zhang</span>
+              <span class="text-xs font-medium text-slate-500">Google Review</span>
+            </figcaption>
+          </figure>
+
+          <!-- Review 3 -->
+          <figure class="rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                </div>
+                <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-navy">
+                  Cleanliness &amp; Follow-Through
+                </span>
+              </div>
+
+              <blockquote class="mt-4 text-sm sm:text-[15px] leading-relaxed text-slate-700">
+                &ldquo;We had already called a few other companies for bids. They either wouldn&#39;t come this far or didn&#39;t call me back... Everything was cleaned up and a magnet used to collect any nails... In less than 2 days the roof was finished and it never looked like there was any type of construction on the property.&rdquo;
+              </blockquote>
+            </div>
+
+            <figcaption class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="font-display text-sm font-bold text-navy">Joann Whittington</span>
+              <span class="text-xs font-medium text-slate-500">Google Review</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 5-QUESTION AUSTIN HOMEOWNER FAQ -->
+    <section class="bg-white py-14 sm:py-20 lg:py-24 border-b border-slate-200/70">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="text-center">
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight text-navy leading-tight">
+            Austin Homeowner FAQ
+          </h2>
+          <p class="mt-3 text-[15px] sm:text-base text-slate-600 leading-relaxed">
+            Straight answers to the questions Central Texas homeowners ask before replacing or repairing a roof.
+          </p>
+        </div>
+
+        <div class="mt-8 sm:mt-10 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white overflow-hidden" id="faq-accordion">
+          <!-- FAQ 1 -->
+          <div class="faq-item" data-open="false">
+            <h3 class="m-0">
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left font-display text-[15px] sm:text-base font-bold text-navy hover:bg-surface transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy"
+                aria-expanded="false"
+                aria-controls="faq-panel-1"
+                id="faq-btn-1"
+              >
+                <span>How much does a roof replacement cost in Austin, TX?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-inner">
+                <p class="px-5 sm:px-6 pb-5 pt-0.5 text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  Typical Austin residential roof replacements range from $8,000 to $23,000+ depending on roof size, pitch, and material (shingle vs. metal). Every free inspection includes an exact, itemized written quote with zero obligation.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item" data-open="false">
+            <h3 class="m-0">
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left font-display text-[15px] sm:text-base font-bold text-navy hover:bg-surface transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy"
+                aria-expanded="false"
+                aria-controls="faq-panel-2"
+                id="faq-btn-2"
+              >
+                <span>Will you tell me if I only need a repair instead of a full replacement?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-inner">
+                <p class="px-5 sm:px-6 pb-5 pt-0.5 text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  Yes. We photograph what we find on your roof and walk you through honest repair vs. replacement options before you spend a dollar.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item" data-open="false">
+            <h3 class="m-0">
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left font-display text-[15px] sm:text-base font-bold text-navy hover:bg-surface transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy"
+                aria-expanded="false"
+                aria-controls="faq-panel-3"
+                id="faq-btn-3"
+              >
+                <span>Do you help with Texas hail and wind storm insurance claims?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-inner">
+                <p class="px-5 sm:px-6 pb-5 pt-0.5 text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  Yes. We photograph storm damage clearly and help you understand what documentation to submit to your insurance company.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item" data-open="false">
+            <h3 class="m-0">
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left font-display text-[15px] sm:text-base font-bold text-navy hover:bg-surface transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy"
+                aria-expanded="false"
+                aria-controls="faq-panel-4"
+                id="faq-btn-4"
+              >
+                <span>How long does a full roof replacement take?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="faq-inner">
+                <p class="px-5 sm:px-6 pb-5 pt-0.5 text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  Most residential replacements finish in 1 to 2 days, followed by a complete yard cleanup and magnetic nail sweep.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item" data-open="false">
+            <h3 class="m-0">
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left font-display text-[15px] sm:text-base font-bold text-navy hover:bg-surface transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-navy"
+                aria-expanded="false"
+                aria-controls="faq-panel-5"
+                id="faq-btn-5"
+              >
+                <span>Are Austin roofers licensed, and what warranties are included?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+              <div class="faq-inner">
+                <p class="px-5 sm:px-6 pb-5 pt-0.5 text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  Texas does not issue state roofing licenses, which makes verifiable local credentials essential. JenPro is BBB A+ Accredited, GAF-Certified, and has served Central Texas since 2003 with written workmanship and manufacturer material warranties detailed in your quote.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINAL BOOKING CTA SECTION -->
+    <section id="book" class="scroll-mt-24 bg-surface py-14 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-xl shadow-slate-900/5">
+          <!-- Deep Slate Header Card -->
+          <div class="bg-navy px-6 sm:px-10 py-8 sm:py-11 text-center text-white">
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold tracking-tight leading-tight">
+              Schedule Your Free Photo-Documented Roof Inspection
+            </h2>
+            <p class="mt-3 mx-auto max-w-xl text-[15px] sm:text-base text-slate-300 leading-relaxed">
+              Pick a 15-minute call time below — or call us directly at
+              <a href="tel:+15125730055" class="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white whitespace-nowrap">(512) 573-0055</a>
+              (Mon–Sat, 7 AM–7 PM).
+            </p>
+          </div>
+
+          <!-- Crisp White Booking Container -->
+          <div class="p-2 sm:p-6 lg:p-8 bg-white">
+            <div class="w-full min-h-[560px] rounded-2xl border border-slate-200 bg-white overflow-hidden">
+              <!-- PASTE CAL.COM INLINE EMBED CODE HERE -->
+              <!-- Cal inline embed code begins -->
+<div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-roof-inspection"></div>
+<script type="text/javascript">
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "roof-inspection", {origin:"https://app.cal.com"});
+Cal.config = Cal.config || {};
+Cal.config.forwardQueryParams = true;
+
+  Cal.ns["roof-inspection"]("inline", {
+    elementOrSelector:"#my-cal-inline-roof-inspection",
+    config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
+    calLink: "krishna-20bpia/roof-inspection",
+  });
+
+  Cal.ns["roof-inspection"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+  </script>
+  <!-- Cal inline embed code ends -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. CLEAN FOOTER -->
+  <footer class="bg-navy text-slate-300 pt-10 pb-24 md:pb-10 border-t border-slate-800">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 text-center space-y-3">
+      <p class="text-xs sm:text-sm leading-relaxed text-slate-200">
+        JenPro Roofing &amp; General Contracting · 25 Summer Sun Cove, Kyle, TX 78640 · Serving Austin, Kyle, Buda, Round Rock, Georgetown, Lakeway &amp; Central Texas ·
+        <a href="tel:+15125730055" class="font-semibold text-white hover:underline underline-offset-2 whitespace-nowrap">(512) 573-0055</a>
+      </p>
+      <p class="pt-3 border-t border-slate-800 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+        Unaffiliated Concept Redesign Demo created solely for portfolio demonstration. Not an official website of JenPro Roofing &amp; General Contracting.
+      </p>
+    </div>
+  </footer>
+
+  <!-- STICKY BOTTOM MOBILE ACTION BAR (visible on mobile, hidden on md: and up) -->
+  <nav
+    aria-label="Quick actions"
+    class="fixed inset-x-0 bottom-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]"
+  >
+    <div class="grid grid-cols-2 gap-2 max-w-lg mx-auto">
+      <a
+        href="tel:+15125730055"
+        class="inline-flex min-h-[48px] items-center justify-center gap-1 rounded-xl border border-slate-300 bg-white px-2 font-display text-[12px] sm:text-[13px] font-bold text-navy active:bg-slate-100 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+      >
+        <svg class="h-3.5 w-3.5 shrink-0 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Call (512) 573-0055</span>
+      </a>
+      <a
+        href="#book"
+        data-scroll-to="book"
+        class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-brand hover:bg-brand-hover active:bg-brand-hover px-2 font-display text-[12px] sm:text-[13px] font-bold text-white shadow-sm transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1"
+      >
+        Book Free Inspection
+      </a>
+    </div>
+  </nav>
+
+  <!-- Lightweight Vanilla JS: Accessible FAQ Accordion + Smooth Scroll Enhancement + Header Shadow -->
+  <script>
+    (function () {
+      // 1. Accessible FAQ Accordion
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-open') === 'true';
+          const nextState = !isOpen;
+          item.setAttribute('data-open', String(nextState));
+          trigger.setAttribute('aria-expanded', String(nextState));
+        });
+      });
+
+      // 2. Smooth scroll to #book respecting sticky header height
+      const scrollLinks = document.querySelectorAll('a[data-scroll-to="book"]');
+      const header = document.getElementById('site-header');
+      const bookSection = document.getElementById('book');
+
+      scrollLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          if (!bookSection) return;
+          e.preventDefault();
+          const headerOffset = header ? header.offsetHeight + 12 : 16;
+          const targetTop = bookSection.getBoundingClientRect().top + window.scrollY - headerOffset;
+          const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: prefersReduced ? 'auto' : 'smooth',
+          });
+          if (history.replaceState) {
+            history.replaceState(null, '', '#book');
+          }
+        });
+      });
+
+      // 3. Subtle sticky header elevation when scrolled
+      if (header) {
+        const updateHeaderShadow = () => {
+          if (window.scrollY > 12) {
+            header.classList.add('shadow-md', 'shadow-slate-900/5');
+          } else {
+            header.classList.remove('shadow-md', 'shadow-slate-900/5');
+          }
+        };
+        updateHeaderShadow();
+        window.addEventListener('scroll', updateHeaderShadow, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>
